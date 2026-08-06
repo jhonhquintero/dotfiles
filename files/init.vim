@@ -79,6 +79,16 @@ Plug 'jparise/vim-graphql'
 Plug 'maxmellon/vim-jsx-pretty', { 'for': ['javascript', 'typescript'] }
 Plug 'prettier/vim-prettier', { 'do': 'yarn install --frozen-lockfile --production' }
 
+
+" Java crap
+
+Plug 'mfussenegger/nvim-jdtls'
+Plug 'mason-org/mason.nvim'
+Plug 'mfussenegger/nvim-dap'
+
+Plug 'hrsh7th/nvim-cmp'
+Plug 'hrsh7th/cmp-nvim-lsp'
+
 " All of your Plugins must be added before the following line
 call plug#end()            " required
 
@@ -431,7 +441,10 @@ lua << EOF
   vim.g.python3_host_prog = vim.fn.systemlist("asdf which python")[1]
 
   vim.diagnostic.config { virtual_lines = true }
+
 EOF
+
+lua require("java_tools")
 
 " set winblend=10
 colorscheme sonokai
