@@ -18,7 +18,7 @@ Plug 'airblade/vim-gitgutter'
 
 " Syntax and language-specific helpers
 Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}
-
+Plug 'nvim-tree/nvim-web-devicons'
 
 let g:polyglot_disabled = ['markdown']
 
@@ -27,9 +27,14 @@ Plug 'tpope/vim-rails'
 Plug 'pangloss/vim-javascript', { 'for': ['javascript', 'typescript'] }
 Plug 'leafgarland/typescript-vim', { 'for': ['javascript', 'typescript'] }
 Plug 'peitalin/vim-jsx-typescript', { 'for': ['javascript', 'typescript'] }
-Plug 'jparise/vim-graphql'
+" Plug 'jparise/vim-graphql'
 Plug 'maxmellon/vim-jsx-pretty', { 'for': ['javascript', 'typescript'] }
 Plug 'prettier/vim-prettier', { 'do': 'yarn install --frozen-lockfile --production' }
+
+
+" Plug to view diffs and commits
+Plug 'sindrets/diffview.nvim'
+Plug 'emrearmagan/atlas.nvim'
 
 " Snippets, linting, formatting, and tests
 Plug 'SirVer/ultisnips'
@@ -58,7 +63,7 @@ Plug 'mfussenegger/nvim-dap'
 Plug 'github/copilot.vim'
 Plug 'rafi/awesome-vim-colorschemes'
 Plug 'ryanoasis/vim-devicons'
-Plug 'norcalli/nvim-colorizer.lua'
+Plug 'catgoose/nvim-colorizer.lua'
 Plug 'vim-airline/vim-airline'
 Plug 'vim-airline/vim-airline-themes'
 Plug 'tomtom/tcomment_vim'

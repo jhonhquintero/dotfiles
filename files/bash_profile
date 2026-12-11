@@ -1,3 +1,9 @@
+# The following lines were added by Docker Desktop to add commands to your PATH.
+export PATH="$PATH:/Users/jhon/.docker/bin"
+# End of Docker Desktop section.
+# Initialize Homebrew
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
 source ~/.bashrc
 
 export PATH="/opt/homebrew/bin:$PATH"
@@ -20,6 +26,10 @@ then
       [[ -r "${COMPLETION}" ]] && source "${COMPLETION}"
     done
   fi
+fi
+
+if command -v symfony &>/dev/null; then
+    eval "$(symfony completion)"
 fi
 
 # simple http server

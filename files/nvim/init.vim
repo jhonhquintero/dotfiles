@@ -15,6 +15,7 @@ lua require('treesitter')
 lua require('ui')
 lua require('lsp')
 lua require('completion')
+lua require('webdevicons')
 
 colorscheme sonokai
 

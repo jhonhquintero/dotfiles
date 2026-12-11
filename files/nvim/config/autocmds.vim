@@ -15,3 +15,10 @@ augroup quickfix_mappings
   autocmd!
   autocmd FileType qf nnoremap <buffer> <silent> q :cclose<CR>
 augroup END
+
+
+" Twig
+augroup twig_setup
+  autocmd!
+  autocmd BufRead,BufNewFile *.twig setlocal filetype=twig
+augroup END
