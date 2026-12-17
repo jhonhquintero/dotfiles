@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+
+LC_ALL=C awk '
+    $1 == "MemTotal:"     { total = $2 }
+    $1 == "MemAvailable:" { available = $2 }
+    $1 == "SwapTotal:"    { swap_total = $2 }
+    $1 == "SwapFree:"     { swap_free = $2 }
+    END {
+        if (total <= 0) exit 1
+        used = total - available
+        gib = 1024 * 1024
+        printf "Memory: %.2f GiB / %.2f GiB (%.0f%%) | ", used / gib, total / gib, 100 * used / total
+        if (swap_total > 0)
+            printf "Swap: %.2f GiB / %.2f GiB\n", (swap_total - swap_free) / gib, swap_total / gib
+        else
+            print "Swap: Unused"
+    }
+' /proc/meminfo

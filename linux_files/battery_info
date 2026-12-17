@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+
+found=false
+for supply in /sys/class/power_supply/*; do
+    [[ -r "$supply/type" && -r "$supply/capacity" && -r "$supply/status" ]] || continue
+    [[ $(<"$supply/type") == Battery ]] || continue
+    if [[ -r "$supply/present" && $(<"$supply/present") == 0 ]]; then
+        continue
+    fi
+    if [[ -r "$supply/scope" && $(<"$supply/scope") == Device ]]; then
+        continue
+    fi
+    if "$found"; then
+        printf ' | '
+    fi
+    printf 'Battery %s%% [%s]' "$(<"$supply/capacity")" "$(<"$supply/status")"
+    found=true
+done
+
+if "$found"; then
+    printf '\n'
+else
+    printf 'Battery: N/A\n'
+fi

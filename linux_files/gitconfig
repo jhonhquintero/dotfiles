@@ -1,0 +1,75 @@
+[user]
+        email = jhon@notgmail.co
+        name  = Jhon Quintero
+        signingkey = B9EFCF5D2D9A88DE7F6024CAF945C60CDB0DE497
+
+[color]
+        diff = auto
+        status = auto
+        branch = auto
+
+[color "diff"]
+        meta = yellow
+
+[alias]
+        st = status
+        ci = commit
+        br = branch
+        co = checkout
+        rfg = reflog --format='%C(auto)%h %<|(17)%gd %C(blue)%ci%C(reset) %s'
+        df = diff
+        lg = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr - %cn)%Creset' --abbrev-commit --date=relative
+        lgn = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr - %cn)%Creset' --abbrev-commit --date=relative --name-only
+        sub = submodule update
+        amendkeepmsg = commit --amend -C HEAD
+        amendnewmsg = commit --amend
+        unstage = reset HEAD
+        cim = commit -m
+        cinm = commit --no-verify -m
+        ch = diff-tree --no-commit-id --name-only -r
+        cpp = cherry-pick
+[branch]
+        autosetupmerge = true
+        autosetuprebase = always
+
+[core]
+        whitespace = trailing-space,space-before-tab
+        filemode = true
+        editor = nvim
+        pager = delta
+
+[interactive]
+        diffFilter = delta --color-only
+
+[delta]
+        navigate = true  # use n and N to move between diff sections
+        # dark = true      # or light = true, or omit for auto-detection
+        line-numbers = true
+
+[rerere]
+        enabled = 1
+
+[push]
+        default = tracking
+
+[diff]
+        mnemonicprefix = true
+
+[merge]
+        stat = true
+        conflictstyle = zdiff3
+
+[commit]
+        gpgsign = true
+
+[gpg]
+        program = gpg
+
+[filter "lfs"]
+        clean = git-lfs clean -- %f
+        smudge = git-lfs smudge -- %f
+        process = git-lfs filter-process
+        required = true
+
+[init]
+        defaultBranch = master

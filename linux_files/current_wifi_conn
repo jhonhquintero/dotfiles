@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+
+if ! command -v nmcli >/dev/null 2>&1; then
+    printf 'Wifi: Unavailable\n'
+    exit 0
+fi
+
+if ! networks=$(LC_ALL=C nmcli --terse --escape no --fields IN-USE,SIGNAL,SSID \
+    device wifi list --rescan no 2>/dev/null); then
+    printf 'Wifi: Unavailable\n'
+    exit 0
+fi
+
+while IFS=: read -r in_use signal ssid; do
+    if [[ "$in_use" == '*' ]]; then
+        printf 'Wifi: %s (%s%%)\n' "${ssid:-Unknown}" "$signal"
+        exit 0
+    fi
+done <<< "$networks"
+printf 'Wifi: Disconnected\n'

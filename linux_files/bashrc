@@ -1,0 +1,115 @@
+# Ubuntu Bash configuration. Install as ~/.bashrc or source from it.
+case $- in
+    *i*) ;;
+    *) return ;;
+esac
+
+if [[ -r "$HOME/.cargo/env" ]]; then
+    source "$HOME/.cargo/env"
+fi
+
+export ASDF_DATA_DIR="${ASDF_DATA_DIR:-$HOME/.asdf}"
+for bashrc_bin in "$HOME/.npm-packages/bin" "$HOME/.local/bin" "$HOME/bin" "$ASDF_DATA_DIR/shims"; do
+    case ":$PATH:" in
+        *":$bashrc_bin:"*) ;;
+        *) PATH="$bashrc_bin:$PATH" ;;
+    esac
+done
+unset bashrc_bin
+export PATH
+
+# Derive JAVA_HOME from the selected JDK, including an asdf-managed JDK.
+if [[ -z ${JAVA_HOME:-} ]] && command -v javac >/dev/null 2>&1; then
+    bashrc_javac=$(asdf which javac 2>/dev/null || command -v javac)
+    if bashrc_javac=$(readlink -f -- "$bashrc_javac") && [[ -x "$bashrc_javac" ]]; then
+        export JAVA_HOME="${bashrc_javac%/bin/javac}"
+    fi
+    unset bashrc_javac
+fi
+if [[ -n ${JAVA_HOME:-} && -d "$JAVA_HOME/bin" ]]; then
+    case ":$PATH:" in
+        *":$JAVA_HOME/bin:"*) ;;
+        *) export PATH="$JAVA_HOME/bin:$PATH" ;;
+    esac
+fi
+
+if ! declare -F _init_completion >/dev/null && [[ -r /usr/share/bash-completion/bash_completion ]]; then
+    source /usr/share/bash-completion/bash_completion
+fi
+if ! complete -p git &>/dev/null && [[ -r "$HOME/.git-completion.bash" ]]; then
+    source "$HOME/.git-completion.bash"
+fi
+if command -v symfony >/dev/null 2>&1; then
+    source <(symfony completion bash)
+fi
+
+alias server='python3 -m http.server'
+alias ll='ls -al --color=auto'
+if command -v nvim >/dev/null 2>&1; then
+    alias vim='nvim'
+    alias vi='nvim'
+    export EDITOR=nvim
+fi
+alias sniff='curl -w "@$HOME/.sniff.txt" -o /dev/null -s '
+alias gpf='git push -f'
+alias gd='git diff'
+alias gst='git status'
+
+uuidgen() {
+    local uuid
+    uuid=$(command uuidgen) || return
+    if [[ -n ${WAYLAND_DISPLAY:-} ]] && command -v wl-copy >/dev/null 2>&1; then
+        printf '%s' "${uuid,,}" | wl-copy
+    elif [[ -n ${DISPLAY:-} ]] && command -v xclip >/dev/null 2>&1; then
+        printf '%s' "${uuid,,}" | xclip -selection clipboard
+    else
+        printf '%s\n' "${uuid,,}"
+    fi
+}
+
+flac2mp3() {
+    local file result=0
+    for file in ./*.flac; do
+        [[ -f "$file" ]] || continue
+        ffmpeg -i "$file" -q:a 0 -map 0:a -map '0:v?' -map_metadata 0 \
+            -id3v2_version 3 "${file%.flac}.mp3" || result=1
+    done
+    return "$result"
+}
+
+git_local_cleanup() {
+    local branch tracking
+    git fetch --prune || return
+    git for-each-ref --format='%(refname:short)%09%(upstream:track)' refs/heads |
+        while IFS=$'\t' read -r branch tracking; do
+            if [[ "$tracking" == '[gone]' ]]; then
+                git branch -D -- "$branch" || return
+            fi
+        done
+}
+
+gpp() {
+    if [[ -n ${1:-} ]]; then
+        git checkout "$1" || return
+    fi
+    git pull
+}
+
+if [[ -t 0 ]]; then
+    export GPG_TTY=$(tty)
+fi
+export ERL_AFLAGS="-kernel shell_history enabled"
+export KERL_BUILD_DOCS=true
+
+if [[ -r "$HOME/.prompt" ]]; then
+    source "$HOME/.prompt"
+fi
+if [[ -r "$HOME/.private_vars" ]]; then
+    source "$HOME/.private_vars"
+fi
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/heroku/autocomplete/bash_setup" ]]; then
+    source "${XDG_CACHE_HOME:-$HOME/.cache}/heroku/autocomplete/bash_setup"
+fi
+if command -v direnv >/dev/null 2>&1; then
+    eval "$(direnv hook bash)"
+fi
